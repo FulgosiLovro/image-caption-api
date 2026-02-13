@@ -18,7 +18,8 @@ async def process_image(body: ImageRequest, x_api_key: str = Header(...)):
     if x_api_key != API_KEY:
         raise HTTPException(status_code=401, detail="Invalid API key")
 
-    r = requests.get(body.url, timeout=10)
+    headers = {"User-Agent": "Mozilla/5.0"}
+    r = requests.get(body.url, headers=headers, timeout=10)
     img = Image.open(BytesIO(r.content)).convert("RGB")
 
     w, h = img.size
